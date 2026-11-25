@@ -43,3 +43,12 @@ select,.formatbar select,.appearance select{padding-right:44px;background-positi
 #settings-note-tools input[type=color]{width:44px;height:44px}
 .formatbar #font-size{min-width:80px}
 .formatbar [data-command=toggleBold],.formatbar [data-command=toggleItalic],.formatbar #link-button,.formatbar [data-command=toggleTaskList]{min-height:44px}
+
+/* A shared left edge and content-sized note header. */
+#writing{--note-gutter:24px;display:block}
+html[data-mode=pwa] #writing{--note-gutter:22px}
+html[data-mode=desktop] .note-cover,html[data-mode=pwa] .note-cover{padding:20px var(--note-gutter) 8px}
+.note-cover #note-title{padding:10px 0;min-height:52px}
+html[data-mode=desktop] #editor-host,html[data-mode=pwa] #editor-host{padding:12px var(--note-gutter) 23px}
+.cover-bottom:has(#word-count[hidden]){display:none}
+#editor-host .tiptap>:first-child{margin-top:0}
