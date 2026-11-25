@@ -1,4 +1,4 @@
-async function showActions(page){if(await page.locator('#actions-toggle').getAttribute('aria-expanded')!=='true')await page.locator('#actions-toggle').click();}
+async function showActions(page){if(!await page.locator('#dialog').isVisible())await page.locator('#settings').click();}
 import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 const route=info=>info.project.name.startsWith('pwa')?'/pwa/':'/desktop/';
