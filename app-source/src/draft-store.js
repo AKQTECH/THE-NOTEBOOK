@@ -1,4 +1,4 @@
-import {blankState,mergeStates,validState,docText} from './model.js';
+import {blankState,mergeStates,validState,docText,descendsFrom} from './model.js';
 const PREFIX='akq_notebook_recovery_v1:';
 // Revision-addressed records are immutable: no tab can overwrite another tab's draft.
 // Compact only acknowledged ancestors after the shared snapshot is durably written.
@@ -11,7 +11,7 @@ export class DraftStore {
   if(!key.startsWith(PREFIX+'revision:'))continue;
   const next=state.notes.find(n=>n.id===note.id);
   // Keep text preceding a deletion or an emptied document as a recovery checkpoint.
-  if(next&&next.rev!==note.rev&&(next.ancestors||[]).includes(note.rev)){
+  if(next&&next.rev!==note.rev&&descendsFrom(next,note)){
    if(next.deletedAt||(docText(note.doc).trim()&&!docText(next.doc).trim())){
     const checkpoint=PREFIX+'checkpoint:'+note.id+':'+note.rev;
     if(!this.storage.getItem(checkpoint))this.storage.setItem(checkpoint,JSON.stringify(note));
@@ -23,12 +23,12 @@ export class DraftStore {
   const unique=new Map();for(const [,note] of this.entries())unique.set(note.id+':'+note.rev,note);
   return {...blankState(),notes:[...unique.values()].map(note=>({...note,id:'recovery:'+note.id+':'+note.rev,title:(note.title||'Untitled note')+' — recovery copy',deletedAt:null,archivedAt:null,ancestors:[],conflictOf:undefined}))};
  }
- recover(state,protectedId=null){
+ recover(state){
   let result=state;
   for(const [,note] of this.entries()){
    const incoming=validState({...blankState(),notes:[note]});
-   if(result.notes.some(n=>(n.id===note.id||n.conflictOf===note.id)&&(n.rev===note.rev||(n.ancestors||[]).includes(note.rev))))continue;
-   result=mergeStates(result,incoming,protectedId);
+   if(result.notes.some(n=>(n.id===note.id||n.conflictOf===note.id)&&(n.rev===note.rev||descendsFrom(n,note))))continue;
+   result=mergeStates(result,incoming);
   }
   return result;
  }

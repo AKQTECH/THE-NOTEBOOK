@@ -52,3 +52,5 @@ html[data-mode=desktop] .note-cover,html[data-mode=pwa] .note-cover{padding:20px
 html[data-mode=desktop] #editor-host,html[data-mode=pwa] #editor-host{padding:12px var(--note-gutter) 23px}
 .cover-bottom:has(#word-count[hidden]){display:none}
 #editor-host .tiptap>:first-child{margin-top:0}
+
+#remote-update{padding:12px var(--note-gutter,24px);background:#f5f8e0;font-size:13px;line-height:1.5;display:flex;align-items:center;gap:12px;flex-wrap:wrap}#remote-update button{background:#deec82;color:#000;min-height:44px}
